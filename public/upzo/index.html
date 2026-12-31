@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upzo case study &middot; Sachin Chaudhary</title>
+  <meta name="description" content="Upzo is an open-source uptime monitor and public status page built with Go, Next.js, TimescaleDB, and optional NATS JetStream.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Upzo case study · Sachin Chaudhary">
+  <meta property="og:description" content="One Go binary, two modes: Docker Compose self-hosting or a distributed probe fleet with multi-region quorum, TimescaleDB, and Telegram alerts.">
+  <meta property="og:url" content="https://sxch.dev/upzo/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    })();
+  </script>
+  <script defer data-website-id="1k3t2g52544d2k29" src="https://analytics.sxch.dev/js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand brand--name" href="/"><span class="brand-full">Sachin Chaudhary</span><span class="brand-short">sxch.dev</span><span class="brand-handle">sxch.dev</span></a>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/open-source/">Open source</a>
+        <a href="/#writing">Writing</a>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme">
+        <svg class="btn-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="btn-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <a class="case-back reveal reveal-1" href="/"><svg class="arrow-svg" width="13" height="13" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg> Back home</a>
+
+    <header class="case-header reveal reveal-1">
+      <div class="case-kicker">
+        <span class="meta">Case study &middot; Go &amp; Next.js &middot; Apache 2.0</span>
+      </div>
+      <h1 class="case-title">Upzo</h1>
+      <p class="case-sub">
+        An open-source uptime monitor and public status page you can run with
+        one <code>docker compose up</code>. A single Go binary handles HTTP,
+        TCP, DNS, TLS, and heartbeat checks, confirms failures across regions
+        before waking anyone up, and renders public status pages in Next.js.
+      </p>
+      <div class="action-row" style="margin-bottom:0">
+        <a class="action-pill" href="https://github.com/SachinD6/upzo">
+          <span>View on GitHub</span>
+          <svg class="arrow arrow-svg" width="13" height="13" aria-hidden="true"><use href="/icons.svg#arrow-up-right"/></svg>
+        </a>
+        <a class="action-link action-link--diag" href="https://github.com/SachinD6/upzo/blob/main/docs/ARCHITECTURE.md">
+          <span>Architecture docs</span>
+          <svg class="arrow arrow-svg" width="12" height="12" aria-hidden="true"><use href="/icons.svg#arrow-up-right"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="case-gallery case-gallery--wide reveal reveal-2" aria-label="Upzo screenshots">
+      <figure>
+        <div class="wide-frame">
+          <img src="/upzo/dashboard.webp" width="1280" height="853" alt="Upzo monitoring dashboard overview">
+        </div>
+        <figcaption>Overview dashboard</figcaption>
+      </figure>
+      <figure>
+        <div class="wide-frame">
+          <img src="/upzo/status.webp" width="1280" height="1049" alt="Upzo public status page with 90-day uptime bars">
+        </div>
+        <figcaption>Public status page</figcaption>
+      </figure>
+    </section>
+
+    <p class="label">Two modes, one binary</p>
+    <p>
+      The backend compiles to one static Go binary controlled by
+      <code>--role</code>. Small teams get a simple container; larger fleets
+      split the exact same code into separate services.
+    </p>
+    <ul class="case-list">
+      <li>
+        <strong>Easy mode (<code>--role=all</code>).</strong> Runs the API,
+        scheduler, probe worker, batched writer, consensus engine, and alerter
+        in one container backed by PostgreSQL/TimescaleDB with
+        <code>SKIP LOCKED</code> queues. No broker required.
+      </li>
+      <li>
+        <strong>Scale mode (NATS JetStream).</strong> Splits out
+        lease-coordinated schedulers, regional probe services, a batched
+        <code>pgx.CopyFrom</code> writer, and an idempotent alerter over
+        durable JetStream queues, with Prometheus metrics, optional
+        OpenTelemetry tracing, and a prebuilt Grafana dashboard.
+      </li>
+    </ul>
+
+    <p class="label">How it stays reliable</p>
+    <ul class="case-list">
+      <li>
+        <strong>Lease-based scheduling with fencing tokens.</strong> Multiple
+        schedulers claim due monitors with atomic
+        <code>FOR UPDATE SKIP LOCKED</code> updates, bounded leases,
+        <code>lease_fence</code> counters, and jittered intervals so checks do
+        not stampede.
+      </li>
+      <li>
+        <strong>Batched binary <code>COPY</code> writes.</strong> Healthy
+        checks store compact scalar timings from Go
+        <code>net/http/httptrace</code> (DNS, TCP, TLS, TTFB, transfer).
+        Headers and snippets are saved only when a check fails. The writer
+        flushes via <code>pgx.CopyFrom</code> and acknowledges queue messages
+        only after the batch and consensus commit.
+      </li>
+      <li>
+        <strong>Multi-region quorum and anti-flapping.</strong> Incidents open
+        only when <code>N-of-M</code> fresh regions fail across consecutive
+        checks, ignoring stale probes and active maintenance windows.
+      </li>
+      <li>
+        <strong>Idempotent alerts and Telegram actions.</strong> Every delivery
+        carries a deterministic <code>idempotency_key</code> so retries never
+        page twice. Telegram alerts include inline Acknowledge and Mute 1h
+        buttons backed by outbound long-polling, so they work even behind a
+        private network.
+      </li>
+      <li>
+        <strong>Resilient status pages and private VPC probes.</strong> Public
+        pages sit behind an in-memory stale-while-revalidate cache with
+        <code>ETag</code> and serve the last good snapshot marked
+        <code>stale: true</code> if Postgres drops. Remote probe agents poll
+        over HTTPS using a SHA-256-hashed token with zero inbound ports or
+        database access.
+      </li>
+    </ul>
+
+    <p class="label">What else is built in</p>
+    <p>
+      Discord, Slack, HMAC-signed webhooks, and SMTP email alerts. Custom
+      domains with Caddy on-demand TLS, password-protected pages, RSS feeds,
+      live SVG uptime badges, verified email and webhook subscribers (blocking
+      private/loopback targets by default), and YAML config sync via
+      <code>upzo.yaml</code>.
+    </p>
+
+    <p class="label">Stack</p>
+    <p class="meta">
+      Go 1.26 &middot; Next.js 16 &middot; PostgreSQL / TimescaleDB &middot;
+      NATS JetStream &middot; Caddy &middot; Prometheus &middot; OpenTelemetry &middot;
+      Grafana &middot; Docker Compose
+    </p>
+
+    <footer class="footer" aria-label="Links">
+      <div class="footer-links">
+        <a class="footer-home-link" href="/"><svg class="arrow-svg" width="12" height="12" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg> Home</a>
+        <a href="https://github.com/SachinD6/upzo">GitHub</a>
+        <a href="/orbit/">Orbit case study</a>
+      </div>
+      <span class="footer-credit">Sachin Chaudhary</span>
+    </footer>
+  </main>
+
+  <script src="/theme.js" defer></script>
+</body>
+</html>

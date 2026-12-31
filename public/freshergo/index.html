@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>freshergo &middot; Sachin Chaudhary</title>
-  <meta name="description" content="a case study on freshergo, a job board for 450+ verified entry-level tech jobs. the problem, the pipeline, and the numbers.">
+  <title>FresherGo &middot; Sachin Chaudhary</title>
+  <meta name="description" content="Case study on FresherGo, a job board carrying 450+ verified entry-level tech roles from 85+ companies with 15k+ monthly visits.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FresherGo — Case Study · Sachin Chaudhary">
+  <meta property="og:description" content="450+ verified entry-level tech jobs from 85+ companies, 15k+ monthly visits. Automated ATS ingestion on Cloudflare Workers and D1.">
+  <meta property="og:url" content="https://sxch.dev/freshergo/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script>
     (function () {
@@ -17,79 +21,91 @@
       }
     })();
   </script>
+  <script defer data-website-id="1k3t2g52544d2k29" src="https://analytics.sxch.dev/js/script.js"></script>
 </head>
 <body>
-  <h1 class="sr-only">freshergo case study</h1>
   <button id="theme-toggle" type="button" aria-label="Toggle color theme">dark</button>
 
   <main>
-    <p class="links"><a href="/">back</a></p>
+    <p class="links"><a href="/">&larr; Back home</a></p>
 
-    <p class="label">freshergo</p>
+    <header class="case-header">
+      <p class="meta">Case study &middot; Product &middot; Founder</p>
+      <h1 class="case-title">FresherGo</h1>
+      <p class="case-sub">
+        A verified entry-level tech job board built so early-career engineers
+        don&rsquo;t have to wade through senior roles, sales listings, and dead
+        links.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://freshergo.com">Visit freshergo.com</a>
+      </div>
+    </header>
 
+    <section class="proof-grid" aria-label="FresherGo metrics">
+      <div class="proof-cell">
+        <span class="proof-num">15k+</span>
+        <span class="proof-label">monthly visits</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-num">450+</span>
+        <span class="proof-label">live verified roles</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-num">85+</span>
+        <span class="proof-label">official company boards</span>
+      </div>
+      <div class="proof-cell">
+        <span class="proof-num">Daily</span>
+        <span class="proof-label">automated ATS sync</span>
+      </div>
+    </section>
+
+    <p class="label">The problem</p>
     <p>
-      freshergo is a job board for entry-level tech roles, live at
-      <a href="https://freshergo.com">freshergo.com</a>.
+      Pulling entry-level tech jobs from company career pages sounds simple
+      until you actually maintain one. Raw feeds quickly fill up with mid-level
+      engineering roles, non-technical sales openings, and postings that have
+      already closed. Trust evaporates fast, and candidates end up filtering
+      everything manually.
     </p>
 
-    <p class="links"><a href="https://freshergo.com">freshergo.com</a></p>
-
-    <p class="label">the problem</p>
-
+    <p class="label">What it does</p>
     <p>
-      pulling entry-level tech jobs from company career pages sounds simple
-      until you do it. the list fills up with mid-level roles, sales roles, and
-      postings that have already expired. the board stops being trustworthy,
-      and the applicant ends up doing the filtering by hand.
+      FresherGo aggregates 450+ verified entry-level tech roles from 85+
+      companies directly from official Greenhouse, Lever, and Ashby career
+      pages, updated every day. Users get fast search, saved roles, and verified
+      weekly email alerts &mdash; free, clean, and spam-free.
     </p>
 
-    <p class="label">what it does</p>
-
+    <p class="label">How it works</p>
     <p>
-      freshergo carries 450+ verified entry-level tech jobs from 85+
-      companies, pulled from official Greenhouse, Lever and Ashby career pages
-      and updated daily. there is search, saved roles, and weekly email
-      alerts. it is free, and there is no spam.
+      A scheduled ingestion pipeline batches official ATS endpoints,
+      deduplicates postings across boards, and upserts records into Cloudflare
+      D1 in chunks. Role deactivations are chunked as well to stay cleanly
+      inside D1&rsquo;s parameter limits. Email alerts run Cloudflare-first
+      behind a hard verification gate, and the application serves straight from
+      Cloudflare Workers.
     </p>
 
-    <p class="label">how it works</p>
-
+    <p class="label">The hard part</p>
     <p>
-      a scheduled pipeline pulls from official ATS endpoints, dedupes, writes
-      to a database, and the site serves from Cloudflare. syncs batch the ATS
-      sources, dedupe postings across boards, and upsert in chunks. job
-      deactivation updates are chunked too, to stay inside D1&rsquo;s
-      parameter limit. email delivery is Cloudflare-first, behind a hard
-      verification gate, and the site runs on Cloudflare Workers.
+      The real challenge was relevance, not scraping. Early versions leaked
+      mid-level roles, sales positions, and expired listings into the fresher
+      feed &mdash; undermining the entire reason the product exists. Tightening
+      the relevance filter and lifecycle deactivation rules turned a noisy
+      aggregator into a board candidates actually return to.
     </p>
 
-    <p class="label">the hard part</p>
-
-    <p>
-      the hard part was relevance, not scraping. the board used to list
-      mid-level roles, sales roles, and expired postings as fresher jobs, and
-      a list like that is hard to trust. a commit titled &ldquo;stop listing
-      mid-level, sales, and expired jobs as fresher roles&rdquo; marks the
-      change: fresher roles on the board are entry-level tech roles, and
-      expired postings come down.
-    </p>
-
-    <!-- AUTHOR: one sentence on how the relevance filter actually works. -->
-
-    <p class="label">numbers</p>
-
-    <ul class="numbers">
-      <li>450+ live roles</li>
-      <li>85+ companies</li>
-      <li>15k+ visits a month</li>
-    </ul>
-
-    <!-- AUTHOR: monthly hosting cost, alert subscribers, and any growth figure worth showing. -->
-
-    <!-- AUTHOR: two lines on what you would do next, as a `what i would do next` section matching the others. -->
+    <footer class="footer" aria-label="Links">
+      <div class="footer-links">
+        <a href="/">&larr; Home</a>
+        <a href="https://freshergo.com">freshergo.com</a>
+        <a href="/orbit/">Orbit case study</a>
+      </div>
+      <span class="footer-credit">Sachin Chaudhary</span>
+    </footer>
   </main>
-
-  <span class="byline">sachin chaudhary</span>
 
   <script src="/theme.js" defer></script>
 </body>

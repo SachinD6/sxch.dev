@@ -1,0 +1,799 @@
+{
+  "illustrations": [
+    {
+      "name": "Vector search",
+      "sentence": "a query lands among your vectors, and the nearest cluster lights up with its score.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/vector-search",
+      "preview": "https://media.illos.dev/previews/4089b10e/shader/vector-search.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/vector-search.svg"
+    },
+    {
+      "name": "Context window",
+      "sentence": "instructions, history and the new message fill the window, and the rest is room to spare.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/context-window",
+      "preview": "https://media.illos.dev/previews/08f09657/shader/context-window.light.1600.webp"
+    },
+    {
+      "name": "Rate limiting",
+      "sentence": "traffic runs under the limit, and the burst above it is refused.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/rate-limit",
+      "preview": "https://media.illos.dev/previews/4f3e7d13/shader/rate-limit.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/rate-limit.svg"
+    },
+    {
+      "name": "Agent memory",
+      "sentence": "new memories churn in short-term, then sink and settle into long-term.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/agent-memory",
+      "preview": "https://media.illos.dev/previews/19ccf3f4/shader/agent-memory.light.1600.webp"
+    },
+    {
+      "name": "Streaming tokens",
+      "sentence": "the answer streams in chunks, and the response writes itself out line by line.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/streaming-tokens",
+      "preview": "https://media.illos.dev/previews/30a9a1a9/shader/streaming-tokens.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/streaming-tokens.svg"
+    },
+    {
+      "name": "Cache layer",
+      "sentence": "a hit comes straight back from the cache, and a miss goes on to the database.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/cache-layer",
+      "preview": "https://media.illos.dev/previews/4c9b2873/shader/cache-layer.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/cache-layer.svg"
+    },
+    {
+      "name": "Load balancer",
+      "sentence": "traffic comes in one door, and the balancer spreads it across the servers in turn.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/load-balancer",
+      "preview": "https://media.illos.dev/previews/c2ab53be/shader/load-balancer.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/load-balancer.svg"
+    },
+    {
+      "name": "Autoscaling",
+      "sentence": "as load rises new instances bud off it, and as it falls they fold back in.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/autoscaling",
+      "preview": "https://media.illos.dev/previews/057dd629/shader/autoscaling.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/autoscaling.svg"
+    },
+    {
+      "name": "CDN cache",
+      "sentence": "content waits at edges near your users, so each request is answered close by.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/cdn-cache",
+      "preview": "https://media.illos.dev/previews/283a3115/shader/cdn-cache.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/cdn-cache.svg"
+    },
+    {
+      "name": "Data pipeline",
+      "sentence": "raw data flows in messy and leaves clean, combed calmer at every stage.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/data-pipeline",
+      "preview": "https://media.illos.dev/previews/b3d08baa/shader/data-pipeline.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/data-pipeline.svg"
+    },
+    {
+      "name": "Realtime sync",
+      "sentence": "a change in one client shows up in every other one moments later.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/realtime-sync",
+      "preview": "https://media.illos.dev/previews/2975ecaa/shader/realtime-sync.light.1600.webp"
+    },
+    {
+      "name": "Sharding",
+      "sentence": "one mass of data splits into four even shards, each lit in turn by its traffic.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/sharding",
+      "preview": "https://media.illos.dev/previews/3c7cdaa8/shader/sharding.light.1600.webp"
+    },
+    {
+      "name": "Canary rollout",
+      "sentence": "a small new version grows beside the stable one and takes its traffic band by band.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/canary-rollout",
+      "preview": "https://media.illos.dev/previews/55647a73/shader/canary-rollout.light.1600.webp"
+    },
+    {
+      "name": "Retry with backoff",
+      "sentence": "a request knocks at a closed service, waits twice as long each time, then gets through.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/retry-backoff",
+      "preview": "https://media.illos.dev/previews/4f3f0aa7/shader/retry-backoff.light.1600.webp"
+    },
+    {
+      "name": "Queue backlog",
+      "sentence": "jobs pour in faster than workers drain them, then the backlog levels off.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/queue-backlog",
+      "preview": "https://media.illos.dev/previews/a30d0773/shader/queue-backlog.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/queue-backlog.svg"
+    },
+    {
+      "name": "Webhook fan-out",
+      "sentence": "one event rings out from the source and lands on every subscriber at once.",
+      "theme": "Shader",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/shader/webhook-fanout",
+      "preview": "https://media.illos.dev/previews/76e71e92/shader/webhook-fanout.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/shader/webhook-fanout.svg"
+    },
+    {
+      "name": "Garbage collection",
+      "sentence": "a sweep crosses a cluttered heap and leaves only the live data behind.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/garbage-collection",
+      "preview": "https://media.illos.dev/previews/e0e66afb/shader/garbage-collection.light.1600.webp"
+    },
+    {
+      "name": "Feature flags",
+      "sentence": "traffic takes the old path, bends onto the new one when the flag flips, then flips back.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/feature-flags",
+      "preview": "https://media.illos.dev/previews/3ad35ab7/shader/feature-flags.light.1600.webp"
+    },
+    {
+      "name": "Traces",
+      "sentence": "one request's spans grow as nested bars, and the slow database query stands out.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/traces",
+      "preview": "https://media.illos.dev/previews/e25cc0af/shader/traces.light.1600.webp"
+    },
+    {
+      "name": "Backups",
+      "sentence": "live data keeps changing while a scan lays a fresh copy into the snapshot below.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/backups",
+      "preview": "https://media.illos.dev/previews/d4f9df2e/shader/backups.light.1600.webp"
+    },
+    {
+      "name": "Agent pipeline",
+      "sentence": "requests stream into the agent, pass a check, and land where they belong.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/agent-pipeline",
+      "preview": "https://media.illos.dev/previews/5b44d4c3/shader/agent-pipeline.light.1600.webp"
+    },
+    {
+      "name": "Consensus",
+      "sentence": "three nodes beat out of step, then fall into one rhythm and agree.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/consensus",
+      "preview": "https://media.illos.dev/previews/58630d40/shader/consensus.light.1600.webp"
+    },
+    {
+      "name": "Data drift",
+      "sentence": "live data slides away from what the model learned, and the gap is measured.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/data-drift",
+      "preview": "https://media.illos.dev/previews/c81b0fa8/shader/data-drift.light.1600.webp"
+    },
+    {
+      "name": "Internet",
+      "sentence": "a link goes down, and the route finds its way around it.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/internet",
+      "preview": "https://media.illos.dev/previews/523e299b/shader/internet.light.1600.webp"
+    },
+    {
+      "name": "Model routing",
+      "sentence": "easy prompts go to a small model, and only the hard ones reach the big one.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/model-routing",
+      "preview": "https://media.illos.dev/previews/9143cec5/shader/model-routing.light.1600.webp"
+    },
+    {
+      "name": "Search ranking",
+      "sentence": "every result is scored, and the most relevant rises to the top.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/search-ranking",
+      "preview": "https://media.illos.dev/previews/69489a97/shader/search-ranking.light.1600.webp"
+    },
+    {
+      "name": "Data transfer",
+      "sentence": "a big file moves in parallel streams, and the other side fills up.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/transfer",
+      "preview": "https://media.illos.dev/previews/c2218105/shader/transfer.light.1600.webp"
+    },
+    {
+      "name": "404",
+      "sentence": "a request walks the site's pages and finds an empty slot where the page should be.",
+      "theme": "Shader",
+      "size": "page",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/not-found",
+      "preview": "https://media.illos.dev/previews/7a30ae1c/shader/not-found.light.1600.webp"
+    },
+    {
+      "name": "Web crawler",
+      "sentence": "a crawler reads each page, lights up its links, and climbs to the next.",
+      "theme": "Shader",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/shader/web-crawler",
+      "preview": "https://media.illos.dev/previews/7fc34420/shader/web-crawler.light.1600.webp"
+    },
+    {
+      "name": "Edge network",
+      "sentence": "requests reach the nearest edge of your network, wherever they start.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/edge",
+      "preview": "https://media.illos.dev/previews/f6ed62a2/scifi/edge.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/edge.svg"
+    },
+    {
+      "name": "Monitoring",
+      "sentence": "a sweep checks every service, and the one in trouble raises an alert.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/monitoring",
+      "preview": "https://media.illos.dev/previews/18f54a59/scifi/monitoring.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/monitoring.svg"
+    },
+    {
+      "name": "Search index",
+      "sentence": "a query drops through the index and finds its match.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/search",
+      "preview": "https://media.illos.dev/previews/c3a1ce5b/scifi/search.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/search.svg"
+    },
+    {
+      "name": "Traffic map",
+      "sentence": "requests flow along the routes of your map, busiest first.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/traffic",
+      "preview": "https://media.illos.dev/previews/71a4d6c9/scifi/traffic.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/traffic.svg"
+    },
+    {
+      "name": "Model training",
+      "sentence": "the model walks down the loss surface until it settles.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/training",
+      "preview": "https://media.illos.dev/previews/576fe61a/scifi/training.light.1600.webp"
+    },
+    {
+      "name": "Hotspots",
+      "sentence": "load rises like terrain, and the hottest peak gets marked.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/hotspots",
+      "preview": "https://media.illos.dev/previews/4498befe/scifi/hotspots.light.1600.webp"
+    },
+    {
+      "name": "Sandbox",
+      "sentence": "untrusted code runs sealed in its own box.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/sandbox",
+      "preview": "https://media.illos.dev/previews/5d650126/scifi/sandbox.light.1600.webp"
+    },
+    {
+      "name": "Test coverage",
+      "sentence": "tests sweep the codebase and light up everything they cover.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/coverage",
+      "preview": "https://media.illos.dev/previews/fa0ebfcd/scifi/coverage.light.1600.webp"
+    },
+    {
+      "name": "Service mesh",
+      "sentence": "services sit round a core, and a request routes through the mesh.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/mesh",
+      "preview": "https://media.illos.dev/previews/964a834d/scifi/mesh.light.1600.webp"
+    },
+    {
+      "name": "Scheduler",
+      "sentence": "a job rides its schedule and fires each run on time.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/orbit",
+      "preview": "https://media.illos.dev/previews/ac1980d6/scifi/orbit.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/orbit.svg"
+    },
+    {
+      "name": "Embeddings",
+      "sentence": "words stream into the model and come out as vectors.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/embeddings",
+      "preview": "https://media.illos.dev/previews/049b1d78/scifi/embeddings.light.1600.webp"
+    },
+    {
+      "name": "Device update",
+      "sentence": "an update reaches the device, and the dial fills as it installs.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/device",
+      "preview": "https://media.illos.dev/previews/6af1da3b/scifi/device.light.1600.webp"
+    },
+    {
+      "name": "Metrics panel",
+      "sentence": "latency spikes after a deploy, the panel catches it, and it recovers.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/metrics",
+      "preview": "https://media.illos.dev/previews/09a12450/scifi/metrics.light.1600.webp"
+    },
+    {
+      "name": "Compute",
+      "sentence": "a request goes in, the chip lights layer by layer, and a result comes out.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/compute",
+      "preview": "https://media.illos.dev/previews/e6342ccc/scifi/compute.light.1600.webp"
+    },
+    {
+      "name": "Global regions",
+      "sentence": "one write lands, and every region gets it.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/globe",
+      "preview": "https://media.illos.dev/previews/cfcbd1f2/scifi/globe.light.1600.webp"
+    },
+    {
+      "name": "Event broadcast",
+      "sentence": "one event goes out, and every subscriber receives it.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/signals",
+      "preview": "https://media.illos.dev/previews/54a8083d/scifi/signals.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/signals.svg"
+    },
+    {
+      "name": "Cost meter",
+      "sentence": "spend climbs toward the budget, and a forecast mark shows where the month will end.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/cost-meter",
+      "preview": "https://media.illos.dev/previews/a570e45f/scifi/cost-meter.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/cost-meter.svg"
+    },
+    {
+      "name": "Latency heatmap",
+      "sentence": "cells warm where requests are slow, and the hottest route is flagged with its p99.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/latency-heatmap",
+      "preview": "https://media.illos.dev/previews/52294915/scifi/latency-heatmap.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/latency-heatmap.svg"
+    },
+    {
+      "name": "Incident timeline",
+      "sentence": "an alert fires on the timeline, and the incident runs to resolved fifteen minutes later.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/incident-timeline",
+      "preview": "https://media.illos.dev/previews/27f9ce0b/scifi/incident-timeline.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/incident-timeline.svg"
+    },
+    {
+      "name": "Log stream",
+      "sentence": "log lines scroll past, and the one error is caught and pinned.",
+      "theme": "HUD",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/hud/log-stream",
+      "preview": "https://media.illos.dev/previews/4e01f05f/scifi/log-stream.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/scifi/log-stream.svg"
+    },
+    {
+      "name": "Terrain survey",
+      "sentence": "the land rises out of flat ground, and a scan marks every site on it.",
+      "theme": "HUD",
+      "size": "page",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/terrain-survey",
+      "preview": "https://media.illos.dev/previews/e4901745/scifi/terrain-survey.light.1600.webp"
+    },
+    {
+      "name": "Anomaly band",
+      "sentence": "a metric jumps out of its normal band, gets flagged, and settles back.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/anomaly",
+      "preview": "https://media.illos.dev/previews/8efcbffb/scifi/anomaly.light.1600.webp"
+    },
+    {
+      "name": "Uptime ring",
+      "sentence": "a check fails, the incident is logged, and your uptime still reads 99.98%.",
+      "theme": "HUD",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/hud/uptime",
+      "preview": "https://media.illos.dev/previews/04b174e4/scifi/uptime.light.1600.webp"
+    },
+    {
+      "name": "Queue",
+      "sentence": "jobs wait their turn, and the worker takes the next one.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/queue",
+      "preview": "https://media.illos.dev/previews/f6c421af/line-iso/queue.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/queue.svg"
+    },
+    {
+      "name": "Replication",
+      "sentence": "a change lands on the primary and every replica catches up.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/replication",
+      "preview": "https://media.illos.dev/previews/4bc91181/line-iso/replication.light.1600.webp"
+    },
+    {
+      "name": "Sign-in key",
+      "sentence": "a key card drops into the reader, and the door to your API opens.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/key",
+      "preview": "https://media.illos.dev/previews/3c44f9e4/line-iso/key.light.1600.webp"
+    },
+    {
+      "name": "Platform stack",
+      "sentence": "data, models, agents and deploys, one layer on another.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/stack",
+      "preview": "https://media.illos.dev/previews/b28dae30/line-iso/stack.light.1600.webp"
+    },
+    {
+      "name": "Living docs",
+      "sentence": "how your process runs becomes documentation you can read.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/docs",
+      "preview": "https://media.illos.dev/previews/ef7689ca/line-iso/docs.light.1600.webp"
+    },
+    {
+      "name": "Integrations hub",
+      "sentence": "every tool plugs into one hub, and actions come out the other side.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/hub",
+      "preview": "https://media.illos.dev/previews/7646e25e/line-iso/hub.light.1600.webp"
+    },
+    {
+      "name": "Automation",
+      "sentence": "work rides in, passes through the machine, and comes out done.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/automation",
+      "preview": "https://media.illos.dev/previews/ed473b27/line-iso/automation.light.1600.webp"
+    },
+    {
+      "name": "Data validation",
+      "sentence": "raw records go in, and only checked ones come out.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/validate",
+      "preview": "https://media.illos.dev/previews/ea385d4f/line-iso/validate.light.1600.webp"
+    },
+    {
+      "name": "Build factory",
+      "sentence": "your build runs like a factory, and a release ships out the gate.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/factory",
+      "preview": "https://media.illos.dev/previews/0a657a7e/line-iso/factory.light.1600.webp"
+    },
+    {
+      "name": "Usage billing",
+      "sentence": "usage stacks up in the meter, and at the end of the month it prints the invoice.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/billing",
+      "preview": "https://media.illos.dev/previews/363e7cc7/line-iso/billing.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/billing.svg"
+    },
+    {
+      "name": "Cron jobs",
+      "sentence": "the clock reaches each mark and stamps a job onto the belt, right on schedule.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/cron",
+      "preview": "https://media.illos.dev/previews/f424548e/line-iso/cron.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/cron.svg"
+    },
+    {
+      "name": "Email delivery",
+      "sentence": "letters land in their pigeonholes, and one comes back as a bounce.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/email",
+      "preview": "https://media.illos.dev/previews/cdf0d1ac/line-iso/email.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/email.svg"
+    },
+    {
+      "name": "File uploads",
+      "sentence": "a file splits into chunks that drop down the chute and come back together in storage.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/uploads",
+      "preview": "https://media.illos.dev/previews/de36a4c6/line-iso/uploads.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/uploads.svg"
+    },
+    {
+      "name": "Notifications",
+      "sentence": "the bell rings and a card lands on top of the stack on the phone.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/notifications",
+      "preview": "https://media.illos.dev/previews/6dbad72f/line-iso/notifications.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/notifications.svg"
+    },
+    {
+      "name": "Version control",
+      "sentence": "a branch leaves main, picks up a commit and merges back in.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/version-control",
+      "preview": "https://media.illos.dev/previews/9d371186/line-iso/version-control.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/version-control.svg"
+    },
+    {
+      "name": "Database migration",
+      "sentence": "rows move from the old table into the new one and pick up the new column on the way.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/migration",
+      "preview": "https://media.illos.dev/previews/2193ea6b/line-iso/migration.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/migration.svg"
+    },
+    {
+      "name": "Image processing",
+      "sentence": "a photo goes into the press and comes out in three sizes.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/image-processing",
+      "preview": "https://media.illos.dev/previews/3828dabc/line-iso/image-processing.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/image-processing.svg"
+    },
+    {
+      "name": "Analytics funnel",
+      "sentence": "events drop through the funnel, and the chart rises bar by bar.",
+      "theme": "Isometric",
+      "size": "spot",
+      "access": "free",
+      "page": "https://illos.dev/library/isometric/analytics",
+      "preview": "https://media.illos.dev/previews/f699f00e/line-iso/analytics.light.1600.webp",
+      "svg": "https://illos.dev/assets/styles/line-iso/analytics.svg"
+    },
+    {
+      "name": "Kubernetes cluster",
+      "sentence": "a node fails, its pods move to the healthy ones, and a fresh node joins the cluster.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/kubernetes",
+      "preview": "https://media.illos.dev/previews/a61259d9/line-iso/kubernetes.light.1600.webp"
+    },
+    {
+      "name": "Payments flow",
+      "sentence": "a card payment runs through the processor, the bank and the ledger, and a receipt prints.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/payments",
+      "preview": "https://media.illos.dev/previews/216a912a/line-iso/payments.light.1600.webp"
+    },
+    {
+      "name": "CPU",
+      "sentence": "the heat spreader lifts, work arrives on the bus, and the cores light up one by one.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/cpu",
+      "preview": "https://media.illos.dev/previews/f2c3062f/line-iso/cpu.light.1600.webp"
+    },
+    {
+      "name": "Cloud deploy",
+      "sentence": "a build rises out of the box, travels the trace, and lights up the cloud.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/deploy",
+      "preview": "https://media.illos.dev/previews/c0fb03a8/line-iso/deploy.light.1600.webp"
+    },
+    {
+      "name": "Event streaming",
+      "sentence": "devices send events to a broker, and it fans them out to every service.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/event-stream",
+      "preview": "https://media.illos.dev/previews/9d2d02cc/line-iso/event-stream.light.1600.webp"
+    },
+    {
+      "name": "Fraud screening",
+      "sentence": "cards pass the scanner, most go through, and the bad one is pulled aside.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/fraud",
+      "preview": "https://media.illos.dev/previews/def5b05c/line-iso/fraud.light.1600.webp"
+    },
+    {
+      "name": "Serverless functions",
+      "sentence": "a request wakes a function, it runs, answers, and goes back to sleep.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/functions",
+      "preview": "https://media.illos.dev/previews/259eb892/line-iso/functions.light.1600.webp"
+    },
+    {
+      "name": "Memory",
+      "sentence": "an address comes in, a row is read, and a new value is written back.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/memory",
+      "preview": "https://media.illos.dev/previews/c769f3c5/line-iso/memory.light.1600.webp"
+    },
+    {
+      "name": "Model evaluation",
+      "sentence": "three models are scored side by side, and the best one lights up.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/model-eval",
+      "preview": "https://media.illos.dev/previews/31b88660/line-iso/model-eval.light.1600.webp"
+    },
+    {
+      "name": "Server rack",
+      "sentence": "a server slides into the rack, and its lights wake from top to bottom.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/rack",
+      "preview": "https://media.illos.dev/previews/47c00ad9/line-iso/rack.light.1600.webp"
+    },
+    {
+      "name": "Storage",
+      "sentence": "each write lands on two drives at once, and the capacity gauge fills.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/storage",
+      "preview": "https://media.illos.dev/previews/cbfe4f56/line-iso/storage.light.1600.webp"
+    },
+    {
+      "name": "Network switch",
+      "sentence": "a packet comes in, the switch looks up its port, and sends it on the right way.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/switch",
+      "preview": "https://media.illos.dev/previews/ef7287ed/line-iso/switch.light.1600.webp"
+    },
+    {
+      "name": "Team activity",
+      "sentence": "a week of your team's hours, with the busiest day pinned.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/team-activity",
+      "preview": "https://media.illos.dev/previews/ccbde637/line-iso/team-activity.light.1600.webp"
+    },
+    {
+      "name": "Secrets vault",
+      "sentence": "the vault lends a key for a while, then takes it back when time runs out.",
+      "theme": "Isometric",
+      "size": "section",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/vault",
+      "preview": "https://media.illos.dev/previews/419f4cf6/line-iso/vault.light.1600.webp"
+    },
+    {
+      "name": "Agent factory",
+      "sentence": "an agent runs the factory floor, and finished illustrations roll out the end.",
+      "theme": "Isometric",
+      "size": "page",
+      "access": "pro",
+      "page": "https://illos.dev/library/isometric/agent-factory",
+      "preview": "https://media.illos.dev/previews/81e4e5d6/line-iso/agent-factory.light.1600.webp"
+    }
+  ]
+}

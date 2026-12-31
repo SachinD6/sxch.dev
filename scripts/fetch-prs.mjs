@@ -4,8 +4,17 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { compareRecords } from "./compare.mjs";
+import {
+  countApkDownloads,
+  formatCount,
+  formatOrbitKicker,
+  formatOrbitMeta,
+  latestReleaseTag,
+  replaceAllMarkers,
+} from "./format-stats.mjs";
 
 const OWNER = "SachinD6";
+const ORBIT_REPO = `${OWNER}/orbit`;
 const HOME_LIMIT = 3;
 const PAGE_LIMIT = 50;
 const EARLIEST_DATE = "2024-01-01";
@@ -15,8 +24,10 @@ const SEARCH_LIMIT = 100;
 const START_MARKER = "<!-- prs:start -->";
 const END_MARKER = "<!-- prs:end -->";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const HOME_PATH = join(ROOT, "public", "index.html");
+const ORBIT_PAGE_PATH = join(ROOT, "public", "orbit", "index.html");
 const TARGETS = [
-  { path: join(ROOT, "public", "index.html"), limit: HOME_LIMIT },
+  { path: HOME_PATH, limit: HOME_LIMIT },
   { path: join(ROOT, "public", "open-source", "index.html"), limit: PAGE_LIMIT },
 ];
 
@@ -81,7 +92,8 @@ function render(record) {
     '      <li class="pr">',
     `        <svg class="pr-icon ${icon.className}" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">${paths}</svg>`,
     `        <a href="${escapeAttr(record.url)}">${escapeTitle(record.title)}</a>`,
-    `        <span class="pr-meta">${escapeText(record.repo)} #${record.number} &middot; ${record.state} &middot; ${formatStars(record.stars)} stars</span>`,
+    `        <span class="pr-meta">${escapeText(record.repo)} #${record.number} &middot; ${record.state}</span>`,
+    `        <span class="pr-stars">${formatStars(record.stars)} stars</span>`,
     "      </li>",
   ].join("\n");
 }
@@ -197,3 +209,39 @@ for (const page of pages) {
 
   process.stdout.write(`${list.length} contributions rendered into ${page.path}\n`);
 }
+
+// Refresh Orbit stars, latest release tag, APK downloads, and merged PR count
+const orbitRepo = ghJson(["api", `repos/${ORBIT_REPO}`]);
+const orbitReleasePages = ghJson(["api", "--paginate", "--slurp", `repos/${ORBIT_REPO}/releases`]);
+const orbitReleases = Array.isArray(orbitReleasePages[0])
+  ? orbitReleasePages.flat()
+  : orbitReleasePages;
+
+const orbitStats = {
+  tag: latestReleaseTag(orbitReleases),
+  stars: Number(orbitRepo.stargazers_count) || 0,
+  downloads: countApkDownloads(orbitReleases),
+};
+const mergedCount = visible.filter((record) => record.kind === "pr" && record.state === "merged").length;
+
+const homeHtml = readFileSync(HOME_PATH, "utf8");
+let nextHome = replaceAllMarkers(homeHtml, "orbit-meta", formatOrbitMeta(orbitStats), HOME_PATH);
+nextHome = replaceAllMarkers(nextHome, "orbit-downloads", formatCount(orbitStats.downloads), HOME_PATH);
+nextHome = replaceAllMarkers(nextHome, "merged-count", String(mergedCount), HOME_PATH);
+if (nextHome !== homeHtml) {
+  writeFileSync(HOME_PATH, nextHome);
+}
+
+const orbitHtml = readFileSync(ORBIT_PAGE_PATH, "utf8");
+let nextOrbit = replaceAllMarkers(orbitHtml, "orbit-stats", formatOrbitKicker(orbitStats), ORBIT_PAGE_PATH);
+nextOrbit = replaceAllMarkers(nextOrbit, "orbit-downloads", formatCount(orbitStats.downloads), ORBIT_PAGE_PATH);
+if (orbitStats.tag) {
+  nextOrbit = replaceAllMarkers(nextOrbit, "orbit-release", orbitStats.tag, ORBIT_PAGE_PATH);
+}
+if (nextOrbit !== orbitHtml) {
+  writeFileSync(ORBIT_PAGE_PATH, nextOrbit);
+}
+
+process.stdout.write(
+  `orbit stats refreshed: ${orbitStats.tag}, ${orbitStats.stars} stars, ${orbitStats.downloads} APK downloads, ${mergedCount} merged PRs\n`
+);
