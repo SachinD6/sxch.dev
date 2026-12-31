@@ -29,8 +29,8 @@
     <a class="brand brand--name" href="/"><span class="brand-full">Sachin Chaudhary</span><span class="brand-short">sxch.dev</span><span class="brand-handle">sxch.dev</span></a>
     <div class="header-right">
       <nav class="site-nav" aria-label="Primary">
-        <a href="#work">Work</a>
         <a href="#open-source">Open source</a>
+        <a href="#work">Work</a>
         <a href="#writing">Writing</a>
       </nav>
       <button id="theme-toggle" type="button" aria-label="Toggle color theme">
@@ -86,7 +86,39 @@
       </div>
     </section>
 
-    <section id="work" class="section-block section-block--first">
+    <section id="open-source" class="section-block section-block--first">
+      <div class="section-bar">
+        <h2 class="section-heading">Open source</h2>
+        <a class="section-link" href="/open-source/">All contributions <svg class="arrow arrow-svg" width="13" height="13" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+      </div>
+
+      <p class="section-note"><!-- merged-count:start -->5<!-- merged-count:end --> merged PRs in tools I use daily. Updated daily from GitHub.</p>
+
+      <ul class="prs">
+      <!-- prs:start -->
+      <li class="pr">
+        <svg class="pr-icon pr-icon-merged" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>
+        <a href="https://github.com/t8y2/dbx/pull/10826">fix(sql-schema): gate the DuckDB column-rename SQL on duckdb-sidecar</a>
+        <span class="pr-meta">t8y2/dbx #10826 &middot; merged</span>
+        <span class="pr-stars">35.5k stars</span>
+      </li>
+      <li class="pr">
+        <svg class="pr-icon pr-icon-merged" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>
+        <a href="https://github.com/MetrolistGroup/Metrolist/pull/5554">fix(playback): cache a missing audio counterpart</a>
+        <span class="pr-meta">MetrolistGroup/Metrolist #5554 &middot; merged</span>
+        <span class="pr-stars">17k stars</span>
+      </li>
+      <li class="pr">
+        <svg class="pr-icon pr-icon-merged" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>
+        <a href="https://github.com/e2e-inc/e2e/pull/758">docs(starting-your-app): note Next.js dev origins for loopback targets</a>
+        <span class="pr-meta">e2e-inc/e2e #758 &middot; merged</span>
+        <span class="pr-stars">15.5k stars</span>
+      </li>
+      <!-- prs:end -->
+      </ul>
+    </section>
+
+    <section id="work" class="section-block">
       <div class="section-bar">
         <h2 class="section-heading">Work</h2>
       </div>
@@ -213,38 +245,6 @@
           Building headless storefronts and static sites for client teams with Next.js and TypeScript. I ship storefront features, connect headless CMS backends, and improve front-end load times.
         </p>
       </article>
-    </section>
-
-    <section id="open-source" class="section-block">
-      <div class="section-bar">
-        <h2 class="section-heading">Open source</h2>
-        <a class="section-link" href="/open-source/">All contributions <svg class="arrow arrow-svg" width="13" height="13" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
-      </div>
-
-      <p class="section-note"><!-- merged-count:start -->5<!-- merged-count:end --> merged PRs in tools I use daily. Updated daily from GitHub.</p>
-
-      <ul class="prs">
-      <!-- prs:start -->
-      <li class="pr">
-        <svg class="pr-icon pr-icon-merged" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>
-        <a href="https://github.com/t8y2/dbx/pull/10826">fix(sql-schema): gate the DuckDB column-rename SQL on duckdb-sidecar</a>
-        <span class="pr-meta">t8y2/dbx #10826 &middot; merged</span>
-        <span class="pr-stars">35.5k stars</span>
-      </li>
-      <li class="pr">
-        <svg class="pr-icon pr-icon-merged" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>
-        <a href="https://github.com/MetrolistGroup/Metrolist/pull/5554">fix(playback): cache a missing audio counterpart</a>
-        <span class="pr-meta">MetrolistGroup/Metrolist #5554 &middot; merged</span>
-        <span class="pr-stars">17k stars</span>
-      </li>
-      <li class="pr">
-        <svg class="pr-icon pr-icon-merged" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg>
-        <a href="https://github.com/e2e-inc/e2e/pull/758">docs(starting-your-app): note Next.js dev origins for loopback targets</a>
-        <span class="pr-meta">e2e-inc/e2e #758 &middot; merged</span>
-        <span class="pr-stars">15.5k stars</span>
-      </li>
-      <!-- prs:end -->
-      </ul>
     </section>
 
     <section id="writing" class="section-block">
